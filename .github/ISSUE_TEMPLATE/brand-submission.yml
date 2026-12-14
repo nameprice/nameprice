@@ -1,0 +1,50 @@
+name: 品牌线索
+description: 报一个 NamePrice 库里没有的品牌(名字、官网、它是干什么的)
+title: "[品牌] "
+labels: ["brand"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NamePrice 查重时会对照一份品牌库。这份库靠 Wikidata、USPTO 与 npm 抓,
+        总会漏掉一些 —— 尤其是没有英文维基百科文章的公司,或者刚冒出来的新牌子。
+
+        报一条,让它进库。**填三样就够**:
+
+        | 字段 | 说明 |
+        | --- | --- |
+        | 品牌名 | 官网上的名字(「Prada」,不是「prada」) |
+        | 官网 | 公司的主域名,不要带 https:// |
+        | 干什么的 | 一句话,像维基百科的第一句 |
+
+        商标、注册状态那些我们自己去查,不用你填。
+  - type: input
+    id: name
+    attributes:
+      label: 品牌名
+      placeholder: Prada
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: 官网
+      placeholder: prada.com
+      description: 只要主域名,不要 https://、不要路径
+    validations:
+      required: true
+  - type: input
+    id: about
+    attributes:
+      label: 干什么的
+      placeholder: Italian luxury fashion house
+      description: 一句话,英文或中文都行
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充(可选)
+      description: 比如「这个是我朋友的公司」,或者它的中文名
+    validations:
+      required: false

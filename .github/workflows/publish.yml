@@ -1,0 +1,94 @@
+# 发版 —— 打一个 tag,npm 包与 crates.io 的 crate 一起发出去。
+#
+# 用法:
+#   git tag v0.3.0 && git push origin v0.3.0
+#
+# 要的钥匙(仓库的 Settings → Secrets):
+#   NPM_TOKEN              npm 的发布令牌(automation 类型)
+#   CARGO_REGISTRY_TOKEN   crates.io 的令牌
+#
+# npm 那份也可以用「trusted publishing」(OIDC,不用存令牌),
+# 但那要在 npmjs.com 上把这个仓与这个工作流登记成 trusted publisher。
+
+name: publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  npm:
+    name: 发到 npm
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk-js
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: 装依赖
+        run: npm install --ignore-scripts
+
+      - name: 测试
+        run: npm test
+
+      - name: 发
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  crates:
+    name: 发到 crates.io
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk-rust
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: 测试
+        run: cargo test
+
+      - name: 发
+        run: cargo publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+  release:
+    name: GitHub Release
+    runs-on: ubuntu-latest
+    needs: [npm, crates]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: 把两个包的说明也放进发版页
+        run: |
+          mkdir -p release-notes
+          cp sdk-js/README.md release-notes/npm.md
+          cp sdk-rust/README.md release-notes/crates.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-notes/npm.md
+            release-notes/crates.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

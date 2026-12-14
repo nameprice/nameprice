@@ -1,0 +1,30 @@
+[package]
+name = "nameprice"
+version = "0.2.1"
+edition = "2021"
+rust-version = "1.70"
+description = "查一个名字能不能用、能值多少 —— 商标风险、域名注册状态、命名空间占用、18 维评分与结论。SDK 与命令行。"
+license = "MIT"
+repository = "https://github.com/nameprice/nameprice"
+homepage = "https://x-cmd.com/nameprice"
+documentation = "https://docs.rs/nameprice"
+readme = "README.md"
+keywords = ["name", "domain", "trademark", "valuation", "cli"]
+categories = ["api-bindings", "command-line-utilities"]
+
+[lib]
+name = "nameprice"
+path = "src/lib.rs"
+
+[[bin]]
+name = "nameprice"
+path = "src/main.rs"
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
