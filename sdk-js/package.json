@@ -1,6 +1,6 @@
 {
   "name": "nameprice",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "查一个名字能不能用、能值多少 —— 商标风险、域名注册状态、npm / crates.io / PyPI / GitHub 占用、18 维评分与结论。SDK 与命令行。",
   "keywords": [
     "name",

@@ -1,6 +1,6 @@
 [package]
 name = "nameprice"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 rust-version = "1.70"
 description = "查一个名字能不能用、能值多少 —— 商标风险、域名注册状态、命名空间占用、18 维评分与结论。SDK 与命令行。"

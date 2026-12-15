@@ -2,7 +2,7 @@
 name: nameprice
 description: 查一个名字能不能用 —— 商标风险、域名注册状态、npm / crates.io / PyPI / GitHub 有没有被占、18 个维度的评分,以及「避开 / 要谨慎 / 可以用」的结论。在给产品、项目、公司、域名、包名、账号起名字,或用户问「这个名字能用吗」「会不会撞名」「商标注册了吗」「值多少钱」时使用;也用于对比几个候选名字。
 metadata:
-  version: "0.1.0"
+  version: "0.2.2"
   license: MIT
   homepage: https://x-cmd.com/nameprice
   author: x-cmd
