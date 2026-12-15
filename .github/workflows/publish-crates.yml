@@ -1,0 +1,58 @@
+name: publish-crates
+
+# 发 crates.io 上的 crate —— 那边只认令牌,不认 OIDC。
+#
+# 钥匙:仓的 Settings → Secrets → CARGO_REGISTRY_TOKEN(crates.io 的令牌)。
+# 没配就跳过那一步,发 npm 的那趟照走 —— 一次发版不必两样都齐。
+#
+# 触发:
+#   打标签        v* 推上来就发(正路)
+#   手动跑        补发
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk-rust
+    env:
+      HAS_CRATE_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # 版本要与 npm 的一致、也要跟标签对得上 —— 三个东西是一个版本
+      - name: 核版本
+        run: |
+          crate=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          npm=$(node -p "require('../sdk-js/package.json').version")
+          echo "crate=$crate npm=$npm"
+          [ "$crate" = "$npm" ] || { echo "crate 与 npm 的版本不一样"; exit 1; }
+          if [ "${{ github.ref_name }}" != "" ] && [ "${{ github.ref_name }}" != "v$crate" ]; then
+            echo "标签 ${{ github.ref_name }} 与版本 $crate 对不上"; exit 1
+          fi
+
+      # 已经发过的版本不再发一遍
+      # crates.io 会挡掉 curl 的默认 User-Agent(403),得自己带一个
+      - name: 查是不是已经发过
+        run: |
+          v=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A 'nameprice-ci (https://github.com/nameprice/nameprice)' \
+            "https://crates.io/api/v1/crates/nameprice/$v")
+          if [ "$code" = "200" ]; then
+            echo "::error::nameprice $v 已经在 crates.io 上了"; exit 1
+          fi
+
+      - name: 发 crates.io
+        if: env.HAS_CRATE_TOKEN == 'true'
+        run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
