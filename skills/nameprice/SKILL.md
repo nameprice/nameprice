@@ -113,8 +113,21 @@ zoom.us
 https://x-cmd.com/nameprice/zoom.us
 ```
 
-## 更多
+## 更多 —— 站上的那整份清单
+
+每一篇都有对应的地址,按顺序读就是一次完整的尽调:
 
 - 跑分怎么算的:<https://x-cmd.com/nameprice/docs/scoring>
 - 怎么挑一个名字:<https://x-cmd.com/nameprice/guide/pick-a-name>
-- 源码与贡献(MIT):<https://github.com/nameprice/nameprice>
+- 估值是怎么算出来的:<https://x-cmd.com/nameprice/guide/valuation>
+- 商标风险怎么读:<https://x-cmd.com/nameprice/guide/trademark>
+- 域名注册状态怎么读:<https://x-cmd.com/nameprice/guide/registration>
+- 为什么还要查包名与账号:<https://x-cmd.com/nameprice/guide/namespace>
+- 后缀怎么选:<https://x-cmd.com/nameprice/guide/tld>
+- 名字被占了怎么办:<https://x-cmd.com/nameprice/guide/taken>
+- 还能查什么 —— 扩展查询清单:<https://x-cmd.com/nameprice/guide/extend>
+
+命令行的装法、接口、还有本 skill 的说明,都在这一份里:
+<https://x-cmd.com/nameprice/llms.txt>
+
+源码与贡献(MIT):<https://github.com/nameprice/nameprice>
